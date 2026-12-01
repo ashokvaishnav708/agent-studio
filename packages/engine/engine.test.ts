@@ -1,5 +1,14 @@
 import { describe, it, expect } from 'vitest';
-import { getInitialState, runToEnd, type Graph, type ExecutorMap } from './index';
+import {
+  getInitialState,
+  runToEnd,
+  type Graph,
+  type Node,
+  type Edge,
+  type ExecutorMap,
+  type NodeType,
+  type NodeData,
+} from './index';
 
 const executors: ExecutorMap = {
   start: async (_node, context) => ({ output: context.state.inputData }),
@@ -7,8 +16,13 @@ const executors: ExecutorMap = {
   end: async (_node, context) => ({ output: context.state.outputData }),
 };
 
-const node = (id: string, type: any) => ({ id, type, data: {} });
-const edge = (sourceNodeId: string, targetNodeId: string) => ({
+const node = (id: string, type: NodeType, data: NodeData | object): Node => ({
+  id,
+  type,
+  position: { x: 0, y: 0 },
+  data: { label: id, ...data },
+});
+const edge = (sourceNodeId: string, targetNodeId: string): Edge => ({
   id: `${sourceNodeId}->${targetNodeId}`,
   sourceNodeId,
   targetNodeId,
@@ -17,7 +31,7 @@ const edge = (sourceNodeId: string, targetNodeId: string) => ({
 describe('engine', () => {
   it('runs a linear graph', async () => {
     const g: Graph = {
-      nodes: [node('start', 'start'), node('a', 'llm'), node('end', 'end')],
+      nodes: [node('start', 'start', {}), node('a', 'llm', {}), node('end', 'end', {})],
       edges: [edge('start', 'a'), edge('a', 'end')],
     };
     const final = await runToEnd(g, getInitialState('r1', g, { topic: 'cats' }), executors);
@@ -28,7 +42,12 @@ describe('engine', () => {
 
   it('runs independent nodes in the same superstep', async () => {
     const g: Graph = {
-      nodes: [node('start', 'start'), node('a', 'llm'), node('b', 'llm'), node('end', 'end')],
+      nodes: [
+        node('start', 'start', {}),
+        node('a', 'llm', {}),
+        node('b', 'llm', {}),
+        node('end', 'end', {}),
+      ],
       edges: [edge('start', 'a'), edge('start', 'b'), edge('a', 'end'), edge('b', 'end')],
     };
     const final = await runToEnd(g, getInitialState('r2', g, {}), executors);
@@ -37,7 +56,7 @@ describe('engine', () => {
 
   it('fails the run when a node throws', async () => {
     const g: Graph = {
-      nodes: [node('start', 'start'), node('a', 'llm')],
+      nodes: [node('start', 'start', {}), node('a', 'llm', {})],
       edges: [edge('start', 'a')],
     };
     const broken = {

@@ -1,12 +1,12 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import type { Node, Edge, XYPosition } from '@vue-flow/core';
+import type { Graph as StudioGraph, NodeType, NodeData } from '@agentstudio/shared';
+import { validateGraph } from '@agentstudio/engine';
 
-export type NodeType = 'start' | 'llm' | 'end';
-
-const defaults: Record<NodeType, Record<string, unknown>> = {
-  start: { label: 'Start' },
-  llm: { label: 'LLM', prompt: '{{input.topic}}' },
+const defaults: Record<NodeType, NodeData> = {
+  start: { label: 'Start', inputFields: [] },
+  llm: { label: 'LLM', prompt: '{{input.topic}}', system: '' },
   end: { label: 'End', output: '{{nodes}}' },
 };
 
@@ -15,6 +15,8 @@ export const useGraphStore = defineStore('graph', () => {
   const edges = ref<Edge[]>([]);
   const selectedId = ref<string | null>(null);
   const selected = computed(() => nodes.value.find(({ id }) => id === selectedId.value) ?? null);
+
+  const issues = computed(() => validateGraph(toGraph()));
 
   function uniqueId(type: NodeType) {
     let i = 1;
@@ -26,17 +28,17 @@ export const useGraphStore = defineStore('graph', () => {
     nodes.value.push({ id: uniqueId(type), type, position, data: structuredClone(defaults[type]) });
   }
 
-  function toGraph() {
+  function toGraph(): StudioGraph {
     return {
       nodes: nodes.value.map(({ id, type, position, data }) => ({ id, type, position, data })),
       edges: edges.value.map(({ id, source, target, sourceHandle }) => ({
         id,
-        source,
-        target,
+        sourceNodeId: source,
+        targetNodeId: target,
         sourceHandle,
       })),
     };
   }
 
-  return { nodes, edges, selected, selectedId, addNode, toGraph };
+  return { nodes, edges, selected, selectedId, issues, addNode, toGraph };
 });
