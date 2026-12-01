@@ -88,6 +88,9 @@ importers:
         specifier: ^3.5.44
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
+      '@agentstudio/engine':
+        specifier: workspace:*
+        version: link:../packages/engine
       '@agentstudio/shared':
         specifier: workspace:*
         version: link:../packages/shared

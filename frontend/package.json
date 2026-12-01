@@ -17,6 +17,7 @@
     "vue": "^3.5.44"
   },
   "devDependencies": {
+    "@agentstudio/engine": "workspace:*",
     "@agentstudio/shared": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.2",
