@@ -54,6 +54,9 @@ importers:
         specifier: ^4.23.15
         version: 4.23.15
     devDependencies:
+      '@agentstudio/shared':
+        specifier: workspace:*
+        version: link:../packages/shared
       '@types/cors':
         specifier: ^2.8.19
         version: 2.8.19
@@ -82,6 +85,9 @@ importers:
         specifier: ^3.5.44
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
+      '@agentstudio/shared':
+        specifier: workspace:*
+        version: link:../packages/shared
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15))
@@ -109,6 +115,9 @@ importers:
 
   packages/engine:
     devDependencies:
+      '@agentstudio/shared':
+        specifier: workspace:*
+        version: link:../shared
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
