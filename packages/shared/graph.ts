@@ -40,8 +40,8 @@ export type NodeType = GraphNode['type'];
 
 export const graphEdge = z.object({
   id: z.string(),
-  source: z.string(),
-  target: z.string(),
+  sourceNodeId: z.string(),
+  targetNodeId: z.string(),
   sourceHandle: z.string().nullish(),
 });
 
