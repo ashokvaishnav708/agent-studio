@@ -2,6 +2,7 @@ import express, { type Request, type Response } from 'express';
 import 'dotenv/config';
 import cors from 'cors';
 import { runsRouter } from './routes/runs';
+import { ZodError } from 'zod';
 
 const app = express();
 
@@ -24,6 +25,9 @@ export class HttpError extends Error {
 }
 
 app.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
+  if (err instanceof ZodError)
+    return res.status(400).json({ error: 'validation', issues: err.issues });
+
   if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });
