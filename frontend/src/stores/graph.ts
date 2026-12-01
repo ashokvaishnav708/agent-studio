@@ -31,8 +31,8 @@ export const useGraphStore = defineStore('graph', () => {
       nodes: nodes.value.map(({ id, type, position, data }) => ({ id, type, position, data })),
       edges: edges.value.map(({ id, source, target, sourceHandle }) => ({
         id,
-        source,
-        target,
+        sourceNodeId: source,
+        targetNodeId: target,
         sourceHandle,
       })),
     };
