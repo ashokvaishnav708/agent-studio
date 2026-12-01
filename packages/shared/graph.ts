@@ -37,6 +37,7 @@ export const node = z.discriminatedUnion('type', [
 
 export type Node = z.infer<typeof node>;
 export type NodeType = Node['type'];
+export type NodeData = Node['data'];
 
 export const edge = z.object({
   id: z.string(),
