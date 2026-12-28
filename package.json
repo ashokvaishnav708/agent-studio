@@ -1,20 +1,18 @@
 {
-  "name": "agentstudio",
-  "private": "true",
+  "name": "agent-studio",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "test": "pnpm -r test"
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
   },
-  "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-vue": "^10.12.1",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "typescript-eslint": "^8.72.2"
+  "dependencies": {
+    "@nuxt/icon": "2.6.5",
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
   }
 }
