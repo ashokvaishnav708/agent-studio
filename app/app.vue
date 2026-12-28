@@ -1,3 +1,5 @@
 <template>
-  <div>Welcome to agentu studio!</div>
+  <UApp>
+    <div>Welcome to agentu studio!</div>
+  </UApp>
 </template>
