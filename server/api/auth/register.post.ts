@@ -10,7 +10,6 @@ const registerSchema = z.object({
 export default defineEventHandler(async (event) => {
   try {
     const body = await readValidatedBody(event, registerSchema.parse);
-    console.log(body);
     const hashedPassword = await hashPassword(body.password);
     const [user] = await db
       .insert(tables.users)
