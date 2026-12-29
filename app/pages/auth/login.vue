@@ -43,6 +43,6 @@ const formValue = ref<Schema>({
 });
 
 async function onLogin(event: FormSubmitEvent<Schema>) {
-  console.log('Cliecked');
+  await $fetch('/api/auth/login', { method: 'POST', body: formValue.value });
 }
 </script>
