@@ -44,5 +44,6 @@ const formValue = ref<Schema>({
 
 async function onLogin(event: FormSubmitEvent<Schema>) {
   await $fetch('/api/auth/login', { method: 'POST', body: formValue.value });
+  navigateTo('/');
 }
 </script>

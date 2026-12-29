@@ -76,5 +76,6 @@ const formValue = ref<Schema>({
 
 async function onRegister(event: FormSubmitEvent<Schema>) {
   await $fetch('/api/auth/register', { method: 'POST', body: formValue.value });
+  navigateTo('/');
 }
 </script>
