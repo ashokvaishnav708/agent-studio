@@ -1,4 +1,4 @@
-<template>Protected</template>
+<template>Dashboard Page</template>
 <script setup lang="ts">
 definePageMeta({
   middleware: ['auth'],
