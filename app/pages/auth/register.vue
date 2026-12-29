@@ -49,6 +49,8 @@
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { z } from 'zod/v4';
 
+const session = useUserSession();
+
 const schema = z.object({
   name: z.string().min(1, 'Name is required'),
   email: z.email('Invalid email address'),
@@ -76,6 +78,7 @@ const formValue = ref<Schema>({
 
 async function onRegister(event: FormSubmitEvent<Schema>) {
   await $fetch('/api/auth/register', { method: 'POST', body: formValue.value });
+  await session.fetch();
   navigateTo('/');
 }
 </script>

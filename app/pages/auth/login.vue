@@ -30,6 +30,8 @@
 import type { FormSubmitEvent } from '@nuxt/ui';
 import { z } from 'zod/v4';
 
+const session = useUserSession();
+
 const schema = z.object({
   email: z.email('Invalid email address'),
   password: z.string().min(8, 'Password must be at least 8 characters long'),
@@ -44,6 +46,7 @@ const formValue = ref<Schema>({
 
 async function onLogin(event: FormSubmitEvent<Schema>) {
   await $fetch('/api/auth/login', { method: 'POST', body: formValue.value });
+  await session.fetch();
   navigateTo('/');
 }
 </script>
