@@ -1,3 +1,7 @@
 <template>
-  <div>Welcome to agentu studio!</div>
+  <UApp>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </UApp>
 </template>
