@@ -1,5 +1,5 @@
 <template>
-  <UCard title="Login" :ui="{ root: 'w-100' }">
+  <UCard title="Login" :ui="{ root: 'w-100', body: 'flex flex-col gap-2' }">
     <UForm :ui="{ base: 'flex flex-col gap-1' }" :schema :state="formValue" @submit="onLogin">
       <UFormField label="Email">
         <UInput
@@ -24,6 +24,10 @@
         >Not registered yet? <a class="text-primary" href="/auth/register">Click here</a></span
       >
     </UForm>
+    <span class="text-gray-500 mx-auto">Or</span>
+    <UButton block variant="outline" icon="mdi-github" to="/oauth/github"
+      >Login with Github</UButton
+    >
   </UCard>
 </template>
 <script setup lang="ts">
